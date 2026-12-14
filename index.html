@@ -111,8 +111,8 @@ function setFull(on){
   try{
     const d=document,el=d.documentElement;
     let r;
-    if(on) r=(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el);
-    else if(d.fullscreenElement||d.webkitFullscreenElement) r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);
+    if(on&&!matchMedia('(display-mode: fullscreen)').matches) r=(el.requestFullscreen||el.webkitRequestFullscreen)?.call(el);
+    else if(!on&&(d.fullscreenElement||d.webkitFullscreenElement)) r=(d.exitFullscreen||d.webkitExitFullscreen).call(d);
     r?.catch(()=>{});
   }catch(e){}
   render();
