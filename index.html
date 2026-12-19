@@ -48,6 +48,9 @@ body.full>:not(#time):not(#ov){display:none!important}
 body.full #time{font-size:min(28vw,70vh)}
 body.full.ui #time{opacity:.25}
 #ov{position:fixed;inset:0;pointer-events:none}
+#ov button{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
+#ov.p #play,#ov.b #back{opacity:1;visibility:visible;transition:opacity .3s ease,visibility 0s}
+#time{transition:opacity .3s ease}
 #ov button{position:absolute;left:50%;transform:translateX(-50%);pointer-events:auto}
 #play{top:calc(50% - 48px);width:96px;height:96px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:20px;padding:0}
 #play svg{width:44px;height:44px;fill:currentColor;vertical-align:middle}
@@ -75,8 +78,8 @@ body.full{overflow:hidden}
 </div>
 <button id="full">Toàn màn hình</button>
 <div id="ov">
-  <button id="play" hidden></button>
-  <button id="back" hidden>Quay về</button>
+  <button id="play"></button>
+  <button id="back">Quay về</button>
 </div>
 <p id="note">Hãy giữ app đang mở và bật âm lượng. Nếu khoá máy hoặc chuyển sang app khác, chuông có thể không kêu.</p>
 <script>
@@ -102,8 +105,8 @@ function render(){
 }
 function overlay(){
   const done=state==='done',p=$('play'),run=state==='run';
-  p.hidden=!(full&&(taps||done));
-  $('back').hidden=!(full&&taps&&!done);
+  $('ov').classList.toggle('p',full&&!!(taps||done));
+  $('ov').classList.toggle('b',full&&!!taps&&!done);
   p.innerHTML=done?'Tắt':run?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>';
   p.setAttribute('aria-label',done?'Tắt chuông':run?'Tạm dừng':'Phát');
   document.body.classList.toggle('ui',full&&taps>0&&!done);
@@ -176,7 +179,7 @@ document.addEventListener('click',e=>{
   else taps=taps?0:1;
   if(taps&&state==='run') hideId=setTimeout(()=>{taps=0;overlay();},4000);
   overlay();
-}); 
+});
 ['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{
   if(full&&!document.fullscreenElement&&!document.webkitFullscreenElement) setFull(false);
 }));
