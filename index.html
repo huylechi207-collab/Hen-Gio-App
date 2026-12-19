@@ -176,7 +176,7 @@ document.addEventListener('click',e=>{
   else taps=taps?0:1;
   if(taps&&state==='run') hideId=setTimeout(()=>{taps=0;overlay();},4000);
   overlay();
-});
+}); 
 ['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{
   if(full&&!document.fullscreenElement&&!document.webkitFullscreenElement) setFull(false);
 }));
